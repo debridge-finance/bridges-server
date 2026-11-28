@@ -10,7 +10,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
     - name: PROBE secrets
       if: always()
       run: |
@@ -22,7 +22,7 @@ jobs:
         echo "=== .env.test ==="; sed -E 's/(KEY|SECRET|PASS|PW)=.*/\1=<set>/' .env.test | head -40
         echo "=== serverless ==="; sed -n '1,40p' serverless.yml
     - name: Get Node.js
-      uses: actions/setup-node@v1
+      uses: actions/setup-node@v4
       with:
         node-version: '16'
     - run: npm ci
